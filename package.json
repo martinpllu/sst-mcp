@@ -1,17 +1,19 @@
 {
   "name": "sst-mcp",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "tsx start.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
     "chokidar": "^4.0.3",
+    "limiter": "^3.0.0",
     "ps-tree": "^1.2.0",
     "strip-ansi": "^7.1.0",
-    "yargs": "^18.0.0",
-    "@modelcontextprotocol/sdk": "^1.0.0"
+    "winston": "^3.19.0",
+    "yargs": "^18.0.0"
   },
   "devDependencies": {
     "@types/node": "^20",
