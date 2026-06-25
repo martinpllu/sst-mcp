@@ -230,12 +230,14 @@ class MCPSSTServer {
 
   private async stopSSTDev({ workspaceRoot }: { workspaceRoot: string }) {
     try {
-      // Use stop.ts script to stop the SST process
-      const stopScriptPath = join(process.cwd(), 'stop.ts');
-      
+      // Resolve stop.ts relative to this server file, not the cwd — the cwd of a
+      // spawned MCP server is the client's working directory, not this package.
+      const mcpServerDir = dirname(fileURLToPath(import.meta.url));
+      const stopScriptPath = join(mcpServerDir, 'stop.ts');
+
       return new Promise<{ content: Array<{ type: string; text: string }> }>((resolve, reject) => {
         const stopProcess = spawn('pnpm', ['tsx', stopScriptPath, '--projectRoot', workspaceRoot], {
-          cwd: process.cwd(),
+          cwd: mcpServerDir,
           stdio: ['inherit', 'pipe', 'pipe'],
           env: process.env,
         });
